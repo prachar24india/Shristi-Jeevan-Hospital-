@@ -1,0 +1,63 @@
+{
+  "entities": {
+    "Appointment": {
+      "title": "Appointment",
+      "description": "A scheduled medical appointment.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "date": { "type": "string" },
+        "department": { "type": "string" },
+        "message": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled"] },
+        "email": { "type": "string" },
+        "timeSlot": { "type": "string" }
+      },
+      "required": ["name", "phone", "date", "department", "createdAt", "status"]
+    },
+    "Gallery": {
+      "title": "Gallery Image",
+      "description": "An image displayed in the gallery.",
+      "type": "object",
+      "properties": {
+        "url": { "type": "string" },
+        "caption": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["url", "createdAt"]
+    },
+    "Doctor": {
+      "title": "Doctor",
+      "description": "A doctor's profile.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "department": { "type": "string" },
+        "qualification": { "type": "string" },
+        "specialization": { "type": "string" },
+        "image": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "department", "qualification", "specialization", "image", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Stores patient appointment requests."
+    },
+    "/gallery/{imageId}": {
+      "schema": { "$ref": "#/entities/Gallery" },
+      "description": "Stores gallery images."
+    },
+    "/doctors/{doctorId}": {
+      "schema": { "$ref": "#/entities/Doctor" },
+      "description": "Stores doctors data."
+    }
+  }
+}
